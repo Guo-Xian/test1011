@@ -60,8 +60,8 @@ public final class Constants {
   public static class BowlConstants {
     public static final int kBowlMotor_ID = 29;
 
-    public static final double kDegrees_Zero = -0.108;
-    public static final double kDegrees_Pour = -0.025;
+    public static final double kDegrees_Zero = 0;
+    public static final double kDegrees_Pour = 0.1;
     // public static final double kDegrees_Max = 0.06;
     // public static final double kDegrees_Min = -0.08;
     
@@ -93,7 +93,7 @@ public final class Constants {
     public static final int LEDone_ID = 1;
     public static final int LEDtwo_ID = 2;
     public static final RGBWColor setColor = new RGBWColor(148,0,211, 0);
-    public static final int[] LED_Number = {308, 8};
+    public static final int[] LED_Number = {308, 0};
   }
 
   // Vision

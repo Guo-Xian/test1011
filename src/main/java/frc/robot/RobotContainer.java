@@ -82,9 +82,13 @@ public class RobotContainer {
         // Reset the field-centric heading on left bumper press.
         joystick.create().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
 
-        // Elevator
-        // Elevator go down reset zero
-        joystick.options().onTrue(m_Elevator.calibrateZero());
+        // Elevator + Bowl go down/toward hard stop and reset zero together
+        joystick.options().onTrue(
+            Commands.parallel(
+                m_Elevator.calibrateZero(),
+                m_Bowl.calibrateZero()
+            )
+        );
 
         joystick.povUp().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Top));
         joystick.povRight().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Middle));

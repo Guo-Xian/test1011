@@ -6,25 +6,46 @@ package frc.robot.subsystems;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.button.Trigger;
 
 import static edu.wpi.first.units.Units.*;
 
 import java.lang.reflect.Constructor;
 
+import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.StatusCode;
+import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.configs.*;
+import com.ctre.phoenix6.controls.DutyCycleOut;
 import com.ctre.phoenix6.controls.PositionDutyCycle;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
+import edu.wpi.first.units.measure.AngularVelocity;
+import edu.wpi.first.units.measure.Current;
+
 import frc.robot.*;
 
 
 public class Bowl extends SubsystemBase {
-  private final TalonFX m_fx = new TalonFX(Constants.BowlConstants.kBowlMotor_ID); 
+  private final TalonFX m_fx = new TalonFX(Constants.BowlConstants.kBowlMotor_ID);
   private final PositionDutyCycle m_mmReq = new PositionDutyCycle(0);
 
+  /* status signals used to detect the calibration hard stop */
+  private final StatusSignal<AngularVelocity> m_velocity = m_fx.getVelocity(false);
+  private final StatusSignal<Current> m_torqueCurrent = m_fx.getTorqueCurrent(false);
+
+  /** Slowly drives toward the rest position, ignoring limits, for zero calibration. */
+  private final DutyCycleOut calibrationRequest = new DutyCycleOut(-0.1)
+        .withIgnoreHardwareLimits(true)
+        .withIgnoreSoftwareLimits(true);
+
+  /** Trigger to detect when the bowl drives into its hard stop. */
+  public final Trigger isHardStop = new Trigger(() ->
+        m_velocity.getValue().abs(RotationsPerSecond) < 1 &&
+            m_torqueCurrent.getValue().abs(Amps) > 10
+  ).debounce(0.1);
   // ----------------------------------------------------------------------------------------------------
  
   /** Creates a new ExampleSubsystem. */
@@ -96,6 +117,22 @@ public class Bowl extends SubsystemBase {
   }
 
   // ----------------------------------------------------------------------------------------------------
+  /**
+   * Recalibrates the bowl's zero point. Slowly drives it toward the rest
+   * position until a drop in velocity and a spike in stator current
+   * indicate it has hit the hard stop, then zeros the sensor there.
+   *
+   * @return Command to run
+   */
+  public Command calibrateZero() {
+      return run(() -> m_fx.setControl(calibrationRequest))
+      .until(isHardStop)
+      .andThen(
+          run(() -> m_fx.setControl(new DutyCycleOut(0))).withTimeout(0.25)
+              .finallyDo(() -> m_fx.setPosition(Rotations.of(0)))
+      );
+  }
+  
   public Command PourTheBall(double DD){
     return PourTheBall(DD, 0);
   }
@@ -133,8 +170,7 @@ public class Bowl extends SubsystemBase {
 
   @Override
   public void periodic() {
-    // This method will be called once per scheduler run
-    
+    BaseStatusSignal.refreshAll(m_velocity, m_torqueCurrent);
   }
 
   @Override
