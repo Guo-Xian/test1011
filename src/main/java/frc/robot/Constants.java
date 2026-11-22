@@ -60,10 +60,10 @@ public final class Constants {
   public static class BowlConstants {
     public static final int kBowlMotor_ID = 29;
 
-    public static final double kDegrees_Zero = -0.069;
-    public static final double kDegrees_Pour = 0.05;
-    public static final double kDegrees_Max = 0.06;
-    public static final double kDegrees_Min = -0.08;
+    public static final double kDegrees_Zero = -0.108;
+    public static final double kDegrees_Pour = -0.025;
+    // public static final double kDegrees_Max = 0.06;
+    // public static final double kDegrees_Min = -0.08;
     
     public static final double OutputSpeed = 0.08;
 

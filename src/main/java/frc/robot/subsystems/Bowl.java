@@ -79,9 +79,9 @@ public class Bowl extends SubsystemBase {
   .withSoftwareLimitSwitch(
       new SoftwareLimitSwitchConfigs()
           .withForwardSoftLimitEnable(false)
-          .withForwardSoftLimitThreshold(Rotations.of(Constants.BowlConstants.kDegrees_Max))
+          // .withForwardSoftLimitThreshold(Rotations.of(Constants.BowlConstants.kDegrees_M ax))
           .withReverseSoftLimitEnable(false)
-          .withReverseSoftLimitThreshold(Rotations.of(Constants.BowlConstants.kDegrees_Min))
+          // .withReverseSoftLimitThreshold(Rotations.of(Constants.BowlConstants.kDegrees_Min))
   );
   
   public Bowl() {
