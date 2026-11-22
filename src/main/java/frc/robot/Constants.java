@@ -35,13 +35,13 @@ public final class Constants {
     public static final double kMid = 4; 
     public static final double kDow = 0.5; 
 
-    public static final double kp = 35;
+    public static final double kp = 40;
     public static final double ki = 0;
     public static final double kd = 0.15;
     public static final double ks = 0.2;
     public static final double kv = 0.6;
     public static final double ka = 0;
-    public static final double kg = 1.5;
+    public static final double kg = 2;
         
     // public static final double kp1 = 1;
     // public static final double ki1 = 0;
@@ -53,7 +53,7 @@ public final class Constants {
 
     public static final double kvelocity = 2;
     public static final double kacc = 40;
-    public static final double kJerk = 0;
+    public static final double kJerk = 200;
   }
 
   // Bowl
@@ -66,7 +66,8 @@ public final class Constants {
     // public static final double kDegrees_Max = 0.06;
     // public static final double kDegrees_Min = -0.08;
     
-    public static final double OutputSpeed = 0.1;
+    public static final double OutputSpeed_F = 0.08;
+    public static final double OutputSpeed_R = 0.1;
 
     public static final double kp = 35;
     public static final double ki = 0;
@@ -93,7 +94,7 @@ public final class Constants {
   public static class LEDConstants {
     public static final int LEDone_ID = 1;
     public static final int LEDtwo_ID = 2;
-    public static final RGBWColor setColor = new RGBWColor(148,0,211, 0);
+    public static final RGBWColor setColor = new RGBWColor(138,43,226, 0);
     public static final int[] LED_Number = {308, 0};
   }
 

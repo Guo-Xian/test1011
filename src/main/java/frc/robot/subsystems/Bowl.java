@@ -53,8 +53,8 @@ public class Bowl extends SubsystemBase {
   .withMotorOutput(
     new MotorOutputConfigs()
           .withNeutralMode(NeutralModeValue.Brake)
-          .withPeakForwardDutyCycle(Constants.BowlConstants.OutputSpeed)
-          .withPeakReverseDutyCycle(- Constants.BowlConstants.OutputSpeed)
+          .withPeakForwardDutyCycle(Constants.BowlConstants.OutputSpeed_F)
+          .withPeakReverseDutyCycle(- Constants.BowlConstants.OutputSpeed_R)
   )
   .withCurrentLimits(
     new CurrentLimitsConfigs()
