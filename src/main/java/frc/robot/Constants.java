@@ -17,10 +17,10 @@ public final class Constants {
     public static final int kDriverControllerPort = 0;
   }
 
-  public static class CanIds  {
-    // public static final int kTestMotor_ID = 9;
-    // public static final int k = 2;
-  }
+  // public static class CanIds  {
+  //   // public static final int kTestMotor_ID = 9;
+  //   // public static final int k = 2;
+  // }
   
   // Elevator
   public static class ElevatorConstants {
@@ -57,11 +57,11 @@ public final class Constants {
     public static final int kDegrees_Min = kDegrees_Zero - 20;
     public static final int kDegrees_Pour = kDegrees_Zero + 30;
 
-    public static final double kp = 1;
+    public static final double kp = 50;
     public static final double ki = 0;
-    public static final double kd = 0;
-    public static final double ks = 0;
-    public static final double kv = 0;
+    public static final double kd = 0.5;
+    public static final double ks = 0.25;
+    public static final double kv = 2.1;
     public static final double ka = 0;
     public static final double kg = 0;
 
@@ -79,15 +79,14 @@ public final class Constants {
   }
 
   // Vision
-  public static class VisionID {
-    public static final String kCCD_ID= "limelight";
-  }
-  public static class VisionConstants {
-    public static final float kP = 1;
-    public static final float kI = 0;
-    public static final float kD = 0;
-    public static final float kMaxAngSpeed = 5;
-    public static final float ktx = 2; 
-  }
-  
+  // public static class VisionID {
+  //   public static final String kCCD_ID= "limelight";
+  // }
+  // public static class VisionConstants {
+  //   public static final float kP = 1;
+  //   public static final float kI = 0;
+  //   public static final float kD = 0;
+  //   public static final float kMaxAngSpeed = 5;
+  //   public static final float ktx = 2; 
+  // }
 }

@@ -106,7 +106,7 @@ public class Bowl extends SubsystemBase {
 
   public Command PourTheBall(double DD, int SlotID){
     return Commands.runOnce(() ->
-      m_fx.setControl(m_mmReq.withPosition(Degrees.of(RRR)).withSlot(SlotID))
+      m_fx.setControl(m_mmReq.withPosition(Degrees.of(DD)).withSlot(SlotID))
     );
   }
 

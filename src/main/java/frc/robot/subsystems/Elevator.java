@@ -12,11 +12,13 @@ import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.Utils;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.DutyCycleOut;
+import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.ForwardLimitSourceValue;
 import com.ctre.phoenix6.signals.ForwardLimitTypeValue;
 import com.ctre.phoenix6.signals.GravityTypeValue;
+import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.ReverseLimitSourceValue;
@@ -41,9 +43,9 @@ import frc.robot.*;
 public class Elevator extends SubsystemBase {
     /** Position setpoints for the elevator. */
     public enum Setpoint {
-        Ground(Rotations.of(Constants.ElevatorConstants.kTop)),
+        Ground(Rotations.of(Constants.ElevatorConstants.kDow)),
         Middle(Rotations.of(Constants.ElevatorConstants.kMid)),
-        Top(Rotations.of(Constants.ElevatorConstants.kDow));
+        Top(Rotations.of(Constants.ElevatorConstants.kTop));
 
         /** The position target of the setpoint in angular units. */
         public final Angle target;
@@ -68,8 +70,8 @@ public class Elevator extends SubsystemBase {
 
     /* leader and follower motors */
     private final CANBus kCANBus = new CANBus("rio");
-    private final TalonFX motor_id_33 = new TalonFX(33, kCANBus);
-    private final TalonFX motor_id_34 = new TalonFX(34, kCANBus);
+    private final TalonFX motor_id_33 = new TalonFX(Constants.ElevatorConstants.LeftMotor_ID, kCANBus);
+    private final TalonFX motor_id_34 = new TalonFX(Constants.ElevatorConstants.RightMotor_ID, kCANBus);
 
     /* device status signals */
     private final StatusSignal<Angle> motor_id_33Position = motor_id_33.getPosition(false);
@@ -123,12 +125,15 @@ public class Elevator extends SubsystemBase {
     private final TalonFXConfiguration motor_id_33Configs = leaderInitialConfigs.clone()
         .withMotorOutput(
             leaderInitialConfigs.MotorOutput.clone()
-                .withNeutralMode(NeutralModeValue.Coast)
+                // .withInverted(InvertedValue.Clockwise_Positive)
+                .withNeutralMode(NeutralModeValue.Brake)
+                // .withNeutralMode(NeutralModeValue.Coast)
         )
         .withCurrentLimits(
             leaderInitialConfigs.CurrentLimits.clone()
-                .withStatorCurrentLimit(Amps.of(120))
+                .withStatorCurrentLimit(Amps.of(80))
                 .withStatorCurrentLimitEnable(true)
+                .withSupplyCurrentLimit(Amps.of(40)).withSupplyCurrentLimitEnable(true)
         )
         .withSlot0(
             leaderInitialConfigs.Slot0.clone()
@@ -145,18 +150,25 @@ public class Elevator extends SubsystemBase {
             leaderInitialConfigs.Feedback.clone()
                 .withSensorToMechanismRatio(5)
         )
-        .withHardwareLimitSwitch(
-            leaderInitialConfigs.HardwareLimitSwitch.clone()
-                .withForwardLimitEnable(true)
-                .withForwardLimitAutosetPositionEnable(false)
-                .withForwardLimitRemoteSensorID(0)
-                .withForwardLimitSource(ForwardLimitSourceValue.LimitSwitchPin)
-                .withForwardLimitType(ForwardLimitTypeValue.NormallyOpen)
-                .withReverseLimitAutosetPositionEnable(false)
-                .withReverseLimitEnable(true)
-                .withReverseLimitRemoteSensorID(0)
-                .withReverseLimitSource(ReverseLimitSourceValue.LimitSwitchPin)
-                .withReverseLimitType(ReverseLimitTypeValue.NormallyOpen)
+        // .withHardwareLimitSwitch(
+        //     leaderInitialConfigs.HardwareLimitSwitch.clone()
+        //         .withForwardLimitEnable(true)
+        //         .withForwardLimitAutosetPositionEnable(false)
+        //         .withForwardLimitRemoteSensorID(0)
+        //         .withForwardLimitSource(ForwardLimitSourceValue.LimitSwitchPin)
+        //         .withForwardLimitType(ForwardLimitTypeValue.NormallyOpen)
+        //         .withReverseLimitAutosetPositionEnable(false)
+        //         .withReverseLimitEnable(true)
+        //         .withReverseLimitRemoteSensorID(0)
+        //         .withReverseLimitSource(ReverseLimitSourceValue.LimitSwitchPin)
+        //         .withReverseLimitType(ReverseLimitTypeValue.NormallyOpen)
+        // )
+        .withSoftwareLimitSwitch(
+            leaderInitialConfigs.SoftwareLimitSwitch.clone()
+                .withForwardSoftLimitEnable(true)
+                .withForwardSoftLimitThreshold(Constants.ElevatorConstants.kTop + 0.1)
+                .withReverseSoftLimitEnable(true)
+                .withReverseSoftLimitThreshold(0)
         )
         .withMotionMagic(
             leaderInitialConfigs.MotionMagic.clone()
@@ -164,49 +176,51 @@ public class Elevator extends SubsystemBase {
                 .withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(Constants.ElevatorConstants.kacc))
         );
 
-    /** Configs for {@link #motor_id_34}. */
+    // /** Configs for {@link #motor_id_34}. */
     private final TalonFXConfiguration motor_id_34Configs = leaderInitialConfigs.clone()
         .withMotorOutput(
             leaderInitialConfigs.MotorOutput.clone()
-                .withNeutralMode(NeutralModeValue.Coast)
+                .withNeutralMode(NeutralModeValue.Brake)
+                // .withNeutralMode(NeutralModeValue.Coast)
         )
         .withCurrentLimits(
             leaderInitialConfigs.CurrentLimits.clone()
-                .withStatorCurrentLimit(Amps.of(120))
+                .withStatorCurrentLimit(Amps.of(80))
                 .withStatorCurrentLimitEnable(true)
-        )
-        .withSlot0(
-            leaderInitialConfigs.Slot0.clone()
-                .withKP(Constants.ElevatorConstants.kp)
-                .withKI(Constants.ElevatorConstants.ki)
-                .withKD(Constants.ElevatorConstants.kd)
-                .withKS(Constants.ElevatorConstants.ks)
-                .withKV(Constants.ElevatorConstants.kv)
-                .withKA(Constants.ElevatorConstants.ka)
-                .withKG(Constants.ElevatorConstants.kg)
-                .withGravityType(GravityTypeValue.Elevator_Static)
+                .withSupplyCurrentLimit(Amps.of(40)).withSupplyCurrentLimitEnable(true)
+    //    )
+    //     .withSlot0(
+    //         leaderInitialConfigs.Slot0.clone()
+    //             .withKP(Constants.ElevatorConstants.kp)
+    //             .withKI(Constants.ElevatorConstants.ki)
+    //             .withKD(Constants.ElevatorConstants.kd)
+    //             .withKS(Constants.ElevatorConstants.ks)
+    //             .withKV(Constants.ElevatorConstants.kv)
+    //             .withKA(Constants.ElevatorConstants.ka)
+    //             .withKG(Constants.ElevatorConstants.kg)
+    //             .withGravityType(GravityTypeValue.Elevator_Static)
         )
         .withFeedback(
             leaderInitialConfigs.Feedback.clone()
                 .withSensorToMechanismRatio(5)
-        )
-        .withHardwareLimitSwitch(
-            leaderInitialConfigs.HardwareLimitSwitch.clone()
-                .withForwardLimitEnable(true)
-                .withForwardLimitAutosetPositionEnable(false)
-                .withForwardLimitRemoteSensorID(0)
-                .withForwardLimitSource(ForwardLimitSourceValue.LimitSwitchPin)
-                .withForwardLimitType(ForwardLimitTypeValue.NormallyOpen)
-                .withReverseLimitAutosetPositionEnable(false)
-                .withReverseLimitEnable(true)
-                .withReverseLimitRemoteSensorID(0)
-                .withReverseLimitSource(ReverseLimitSourceValue.LimitSwitchPin)
-                .withReverseLimitType(ReverseLimitTypeValue.NormallyOpen)
-        )
-        .withMotionMagic(
-            leaderInitialConfigs.MotionMagic.clone()
-                .withMotionMagicCruiseVelocity(RotationsPerSecond.of(Constants.ElevatorConstants.kvelocity))
-                .withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(Constants.ElevatorConstants.kacc))
+    //     )
+    //     .withHardwareLimitSwitch(
+    //         leaderInitialConfigs.HardwareLimitSwitch.clone()
+    //             .withForwardLimitEnable(true)
+    //             .withForwardLimitAutosetPositionEnable(false)
+    //             .withForwardLimitRemoteSensorID(0)
+    //             .withForwardLimitSource(ForwardLimitSourceValue.LimitSwitchPin)
+    //             .withForwardLimitType(ForwardLimitTypeValue.NormallyOpen)
+    //             .withReverseLimitAutosetPositionEnable(false)
+    //             .withReverseLimitEnable(true)
+    //             .withReverseLimitRemoteSensorID(0)
+    //             .withReverseLimitSource(ReverseLimitSourceValue.LimitSwitchPin)
+    //             .withReverseLimitType(ReverseLimitTypeValue.NormallyOpen)
+    //     )
+    //     .withMotionMagic(
+    //         leaderInitialConfigs.MotionMagic.clone()
+    //             .withMotionMagicCruiseVelocity(RotationsPerSecond.of(Constants.ElevatorConstants.kvelocity))
+    //             .withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(Constants.ElevatorConstants.kacc))
         );
 
     public Elevator() {
@@ -219,6 +233,7 @@ public class Elevator extends SubsystemBase {
             if (status.isOK()) break;
         }
 
+        motor_id_34.setControl(new Follower(motor_id_33.getDeviceID(), MotorAlignmentValue.Opposed));
 
         /* set the default command to neutral output */
         setDefaultCommand(manualDrive(() -> 0.0));
@@ -271,7 +286,7 @@ public class Elevator extends SubsystemBase {
         ).andThen(run(() -> {
             motor_id_33.setControl(setpointRequest);
         
-            motor_id_34.setControl(setpointRequest);
+            // motor_id_34.setControl(setpointRequest);
         }));
     }
 
@@ -285,7 +300,7 @@ public class Elevator extends SubsystemBase {
         return run(() -> {
             setpointRequest.withPosition(setpoint.get().target);
             motor_id_33.setControl(setpointRequest);
-            motor_id_34.setControl(setpointRequest);
+            // motor_id_34.setControl(setpointRequest);
         });
     }
 
@@ -299,7 +314,7 @@ public class Elevator extends SubsystemBase {
         return run(() -> {
             manualRequest.withOutput(manualOutput.getAsDouble());
             motor_id_33.setControl(manualRequest);
-            motor_id_34.setControl(manualRequest);
+            // motor_id_34.setControl(manualRequest);
         });
     }
 
@@ -313,14 +328,14 @@ public class Elevator extends SubsystemBase {
     public Command calibrateZero() {
         return run(() -> {
             motor_id_33.setControl(calibrationRequest);
-            motor_id_34.setControl(calibrationRequest);
+            // motor_id_34.setControl(calibrationRequest);
         })
         .until(isHardStop)
         .andThen(
             manualDrive(() -> 0.0).withTimeout(0.25)
                 .finallyDo(() -> {
                     motor_id_33.setPosition(Rotations.of(0));
-                    motor_id_34.setPosition(Rotations.of(0));
+                    // motor_id_34.setPosition(Rotations.of(0));
                 })
         );
     }
@@ -385,7 +400,7 @@ public class Elevator extends SubsystemBase {
             }
 
             elevatorSim_motor_id_33.setInputVoltage(motor_id_33Sim_MotorVoltage);
-            elevatorSim_motor_id_34.setInputVoltage(motor_id_34Sim_MotorVoltage);
+            // elevatorSim_motor_id_34.setInputVoltage(motor_id_34Sim_MotorVoltage);
             elevatorSim_motor_id_33.update(deltaTime);
             elevatorSim_motor_id_34.update(deltaTime);
 
@@ -406,8 +421,11 @@ public class Elevator extends SubsystemBase {
         simNotifier.startPeriodic(kSimLoopPeriod);
     }
 
-    public Command goToSetpoint(Setpoint top) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'goToSetpoint'");
+    // public Command goToSetpoint(Setpoint top) {
+    //     // TODO Auto-generated method stub
+    //     throw new UnsupportedOperationException("Unimplemented method 'goToSetpoint'");
+    // }
+    public Command goToSetpoint(Setpoint setpoint) {
+        return goToSetpoint(() -> setpoint);
     }
 }
