@@ -41,7 +41,7 @@ public final class Constants {
     public static final double ks = 0.2;
     public static final double kv = 0.6;
     public static final double ka = 0;
-    public static final double kg = 2;
+    public static final double kg = 2.5;
         
     // public static final double kp1 = 1;
     // public static final double ki1 = 0;
@@ -66,8 +66,8 @@ public final class Constants {
     // public static final double kDegrees_Max = 0.06;
     // public static final double kDegrees_Min = -0.08;
     
-    public static final double OutputSpeed_F = 0.08;
-    public static final double OutputSpeed_R = 0.1;
+    public static final double OutputSpeed_F = 0.07;
+    public static final double OutputSpeed_R = 0.12;
 
     public static final double kp = 35;
     public static final double ki = 0;
