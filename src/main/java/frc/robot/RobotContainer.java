@@ -95,7 +95,7 @@ public class RobotContainer {
         joystick.povDown().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Ground));
 
         joystick.circle().onTrue(m_Bowl.PourTheBall(Constants.BowlConstants.kDegrees_Pour));
-        joystick.cross().onTrue(m_Bowl.PourTheBall(Constants.BowlConstants.kDegrees_Zero));
+        joystick.cross().onTrue(m_Bowl.PourTheBall(Constants.BowlConstants.kDegrees_hold));
 
         // Slot 1
         // joystick.circle().and(joystick.povUp()).onTrue(

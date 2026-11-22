@@ -61,6 +61,7 @@ public final class Constants {
     public static final int kBowlMotor_ID = 29;
 
     public static final double kDegrees_Zero = 0;
+    public static final double kDegrees_hold = 0.01;
     public static final double kDegrees_Pour = 0.1;
     // public static final double kDegrees_Max = 0.06;
     // public static final double kDegrees_Min = -0.08;

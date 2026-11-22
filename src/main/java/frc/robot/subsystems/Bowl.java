@@ -129,7 +129,7 @@ public class Bowl extends SubsystemBase {
       .until(isHardStop)
       .andThen(
           run(() -> m_fx.setControl(new DutyCycleOut(0))).withTimeout(0.25)
-              .finallyDo(() -> m_fx.setPosition(Rotations.of(0)))
+              .finallyDo(() -> m_fx.setPosition(Constants.BowlConstants.kDegrees_Zero))
       );
   }
   
