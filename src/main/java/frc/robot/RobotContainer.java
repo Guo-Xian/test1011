@@ -7,6 +7,7 @@ package frc.robot;
 import static edu.wpi.first.units.Units.*;
 
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
+import com.ctre.phoenix6.signals.RGBWColor;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -39,6 +40,9 @@ public class RobotContainer {
 
     public final Bowl m_Bowl = new Bowl();
     public final Elevator m_Elevator = new Elevator();
+    public final LEDone m_Ledone = new LEDone();
+    public final LEDtwo m_Ledtwo = new LEDtwo();
+
     
     public RobotContainer() {
         configureBindings();
@@ -80,15 +84,15 @@ public class RobotContainer {
 
         // Elevator
         // Elevator go down reset zero
-        joystick.options().and(joystick.touchpad()).onTrue(m_Elevator.calibrateZero());
+        joystick.options().onTrue(m_Elevator.calibrateZero());
 
         joystick.povUp().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Top));
         joystick.povRight().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Middle));
         joystick.povDown().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Ground));
 
-        joystick.triangle().onTrue(m_Bowl.PourTheBall(Constants.BowlConstants.kDegrees_Pour));
+        joystick.circle().onTrue(m_Bowl.PourTheBall(Constants.BowlConstants.kDegrees_Pour));
         joystick.cross().onTrue(m_Bowl.PourTheBall(Constants.BowlConstants.kDegrees_Zero));
-        
+
         // Slot 1
         // joystick.circle().and(joystick.povUp()).onTrue(
         //     Commands.sequence(            

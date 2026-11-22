@@ -4,6 +4,10 @@
 
 package frc.robot;
 
+import java.lang.reflect.Array;
+
+import com.ctre.phoenix6.signals.RGBWColor;
+
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
  * constants. This class should not be used for any other purpose. All constants should be declared
@@ -24,8 +28,11 @@ public final class Constants {
   
   // Elevator
   public static class ElevatorConstants {
+    public static final int LeftMotor_ID = 43;
+    public static final int RightMotor_ID = 44;
+
     public static final double kTop = 6;
-    public static final double kMid = 3; 
+    public static final double kMid = 4; 
     public static final double kDow = 0.5; 
 
     public static final double kp = 35;
@@ -36,46 +43,57 @@ public final class Constants {
     public static final double ka = 0;
     public static final double kg = 1.5;
         
-    public static final double kp1 = 1;
-    public static final double ki1 = 0;
-    public static final double kd1 = 0;
-    public static final double ks1 = 0;
-    public static final double kv1 = 0;
-    public static final double ka1 = 0;
-    public static final double kg1 = 0;
+    // public static final double kp1 = 1;
+    // public static final double ki1 = 0;
+    // public static final double kd1 = 0;
+    // public static final double ks1 = 0;
+    // public static final double kv1 = 0;
+    // public static final double ka1 = 0;
+    // public static final double kg1 = 0;
 
-    public static final double kvelocity = 16;
-    public static final double kacc = 80;
+    public static final double kvelocity = 2;
+    public static final double kacc = 40;
+    public static final double kJerk = 0;
   }
 
   // Bowl
   public static class BowlConstants {
-    public static final int kBowlMotor_ID = 19;
+    public static final int kBowlMotor_ID = 29;
 
-    public static final int kDegrees_Zero = 0;
-    public static final int kDegrees_Max = kDegrees_Zero + 90;
-    public static final int kDegrees_Min = kDegrees_Zero - 20;
-    public static final int kDegrees_Pour = kDegrees_Zero + 30;
+    public static final double kDegrees_Zero = -0.069;
+    public static final double kDegrees_Pour = 0.05;
+    public static final double kDegrees_Max = 0.06;
+    public static final double kDegrees_Min = -0.08;
+    
+    public static final double OutputSpeed = 0.08;
 
-    public static final double kp = 50;
+    public static final double kp = 35;
     public static final double ki = 0;
-    public static final double kd = 0.5;
-    public static final double ks = 0.25;
+    public static final double kd = 0.1;
+    public static final double ks = 0.01;
     public static final double kv = 2.1;
     public static final double ka = 0;
-    public static final double kg = 0;
+    public static final double kg = 2;
 
-    public static final double kp1 = 1;
-    public static final double ki1 = 0;
-    public static final double kd1 = 0;
-    public static final double ks1 = 0;
-    public static final double kv1 = 0;
-    public static final double ka1 = 0;
-    public static final double kg1 = 0;
+    // public static final double kp1 = 1;
+    // public static final double ki1 = 0;
+    // public static final double kd1 = 0;
+    // public static final double ks1 = 0;
+    // public static final double kv1 = 0;
+    // public static final double ka1 = 0;
+    // public static final double kg1 = 0;
 
-    public static final double kVelocity = 5;
-    public static final int kAcc = 10;
-    public static final int kJerk = 100;
+    // public static final double kVelocity = 0.1;
+    // public static final double kAcc = 0.1;
+    // public static final double kJerk = 0;
+  }
+
+  // LED
+  public static class LEDConstants {
+    public static final int LEDone_ID = 1;
+    public static final int LEDtwo_ID = 2;
+    public static final RGBWColor setColor = new RGBWColor(148,0,211, 0);
+    public static final int[] LED_Number = {308, 8};
   }
 
   // Vision

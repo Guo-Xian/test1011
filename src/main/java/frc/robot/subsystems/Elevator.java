@@ -174,6 +174,7 @@ public class Elevator extends SubsystemBase {
             leaderInitialConfigs.MotionMagic.clone()
                 .withMotionMagicCruiseVelocity(RotationsPerSecond.of(Constants.ElevatorConstants.kvelocity))
                 .withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(Constants.ElevatorConstants.kacc))
+                .withMotionMagicJerk(RotationsPerSecondPerSecond.per(Second).of(Constants.ElevatorConstants.kJerk))
         );
 
     // /** Configs for {@link #motor_id_34}. */
