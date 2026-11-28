@@ -8,9 +8,12 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
 import com.ctre.phoenix6.CANBus;
+import com.ctre.phoenix6.StatusCode;
+import com.ctre.phoenix6.configs.CANdleConfiguration;
+import com.ctre.phoenix6.configs.LEDConfigs;
 import com.ctre.phoenix6.controls.SolidColor;
 import com.ctre.phoenix6.hardware.CANdle;
-import com.ctre.phoenix6.signals.RGBWColor;
+import com.ctre.phoenix6.signals.*;
 
 /**
  * Subsystem that controls an addressable LED strip using a CANdle.
@@ -18,6 +21,12 @@ import com.ctre.phoenix6.signals.RGBWColor;
 public class LEDone extends SubsystemBase {
     private final CANBus kCANBus = new CANBus("rio");
     private final CANdle m_candle = new CANdle(Constants.LEDConstants.LEDone_ID, kCANBus);
+    private final CANdleConfiguration cfg = new CANdleConfiguration()
+        .withLED(
+            new LEDConfigs()
+                // .withStripType(StripTypeValue.)
+                .withBrightnessScalar(Constants.LEDConstants.LED_Brightness)
+        );
 
     private final SolidColor[] m_colors = new SolidColor[] {
         new SolidColor(Constants.LEDConstants.LED_Number[0], Constants.LEDConstants.LED_Number[1])
@@ -26,6 +35,14 @@ public class LEDone extends SubsystemBase {
 
     public LEDone() {
         setDefaultCommand(updateLEDs());
+        StatusCode status = StatusCode.StatusCodeNotInitialized;
+        for (int i = 0; i < 5; ++i) {
+            status = m_candle.getConfigurator().apply(cfg);
+            if (status.isOK()) break;
+        }
+        if (!status.isOK()) {
+            System.out.println("Could not configure device. Error: " + status.toString());
+        }
     }
 
     /**
