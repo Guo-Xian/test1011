@@ -95,8 +95,8 @@ public final class Constants {
     public static final int LEDone_ID = 1;
     public static final int LEDtwo_ID = 2;
     public static final double LED_Brightness = 1;
-    // public static final RGBWColor setColor = new RGBWColor(138,43,226, 0);
-    public static final RGBWColor setColor = new RGBWColor(0, 0, 0, 0);
+    public static final RGBWColor setColor = new RGBWColor(138,43,226, 0);
+    // public static final RGBWColor setColor = new RGBWColor(0, 0, 0, 0);
     public static final int[] LED_Number = {308, 0};
   }
 
