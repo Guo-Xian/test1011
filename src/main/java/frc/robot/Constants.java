@@ -97,7 +97,7 @@ public final class Constants {
     public static final double LED_Brightness = 1;
     public static final RGBWColor setColor = new RGBWColor(138,43,226, 0);
     // public static final RGBWColor setColor = new RGBWColor(0, 0, 0, 0);
-    public static final int[] LED_Number = {308, 0};
+    public static final int[] LED_Number = {308, 7};
   }
 
   // Vision
