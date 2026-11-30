@@ -31,8 +31,8 @@ public final class Constants {
     public static final int LeftMotor_ID = 43;
     public static final int RightMotor_ID = 44;
 
-    public static final double kTop = 6;
-    public static final double kMid = 4; 
+    public static final double kTop = 4;
+    public static final double kMid = 3.5; 
     public static final double kDow = 0.5; 
 
     public static final double kp = 45;
