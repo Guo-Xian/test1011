@@ -37,7 +37,7 @@ public class Bowl extends SubsystemBase {
   private final StatusSignal<Current> m_torqueCurrent = m_fx.getTorqueCurrent(false);
 
   /** Slowly drives toward the rest position, ignoring limits, for zero calibration. */
-  private final DutyCycleOut calibrationRequest = new DutyCycleOut(-0.1)
+  private final DutyCycleOut calibrationRequest = new DutyCycleOut(-0.08)
         .withIgnoreHardwareLimits(true)
         .withIgnoreSoftwareLimits(true);
 

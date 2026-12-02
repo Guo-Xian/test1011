@@ -32,16 +32,17 @@ public final class Constants {
     public static final int RightMotor_ID = 44;
 
     public static final double kTop = 5;
-    public static final double kMid = 3.5; 
+    public static final double kL = 3.5;
+    public static final double kR = 3; 
     public static final double kDow = 0.5; 
 
     public static final double kp = 8;
     public static final double ki = 0;
-    public static final double kd = 0.3;
-    public static final double ks = 0.2;
+    public static final double kd = 0.25;
+    public static final double ks = 0.1;
     public static final double kv = 0;
     public static final double ka = 0;
-    public static final double kg = 1.25;
+    public static final double kg = 3.5;
         
     // public static final double kp1 = 1;
     // public static final double ki1 = 0;

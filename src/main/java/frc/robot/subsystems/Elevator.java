@@ -44,7 +44,8 @@ public class Elevator extends SubsystemBase {
     /** Position setpoints for the elevator. */
     public enum Setpoint {
         Ground(Rotations.of(Constants.ElevatorConstants.kDow)),
-        Middle(Rotations.of(Constants.ElevatorConstants.kMid)),
+        L(Rotation.of(Constants.ElevatorConstants.kL)),
+        R(Rotations.of(Constants.ElevatorConstants.kR)),
         Top(Rotations.of(Constants.ElevatorConstants.kTop));
 
         /** The position target of the setpoint in angular units. */
@@ -131,7 +132,7 @@ public class Elevator extends SubsystemBase {
         )
         .withCurrentLimits(
             leaderInitialConfigs.CurrentLimits.clone()
-                .withStatorCurrentLimit(Amps.of(80))
+                .withStatorCurrentLimit(Amps.of(100))
                 .withStatorCurrentLimitEnable(true)
                 .withSupplyCurrentLimit(Amps.of(40)).withSupplyCurrentLimitEnable(true)
         )
@@ -192,7 +193,7 @@ public class Elevator extends SubsystemBase {
         )
         .withCurrentLimits(
             leaderInitialConfigs.CurrentLimits.clone()
-                .withStatorCurrentLimit(Amps.of(80))
+                .withStatorCurrentLimit(Amps.of(100))
                 .withStatorCurrentLimitEnable(true)
                 .withSupplyCurrentLimit(Amps.of(40)).withSupplyCurrentLimitEnable(true)
     //    )
@@ -249,9 +250,9 @@ public class Elevator extends SubsystemBase {
         motor_id_34.setControl(new Follower(motor_id_33.getDeviceID(), MotorAlignmentValue.Opposed));
 
         /* set the default command to neutral output */
-        setDefaultCommand(manualDrive(() -> 0.0));
+        // setDefaultCommand(manualDrive(() -> 0.0));
         /* alternatively, the default command can hold position */
-        // setDefaultCommand(holdPosition());
+        setDefaultCommand(holdPosition());
 
         SmartDashboard.putData("Elevator", mech2d);
 

@@ -91,7 +91,8 @@ public class RobotContainer {
         );
 
         joystick.povUp().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Top));
-        joystick.povRight().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Middle));
+        joystick.povLeft().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.L));
+        joystick.povRight().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.R));
         joystick.povDown().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Ground));
 
         joystick.circle().onTrue(m_Bowl.PourTheBall(Constants.BowlConstants.kDegrees_Pour));
