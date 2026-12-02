@@ -31,17 +31,17 @@ public final class Constants {
     public static final int LeftMotor_ID = 43;
     public static final int RightMotor_ID = 44;
 
-    public static final double kTop = 4;
+    public static final double kTop = 5;
     public static final double kMid = 3.5; 
     public static final double kDow = 0.5; 
 
-    public static final double kp = 45;
+    public static final double kp = 8;
     public static final double ki = 0;
-    public static final double kd = 0.05;
+    public static final double kd = 0.3;
     public static final double ks = 0.2;
-    public static final double kv = 1.5;
+    public static final double kv = 0;
     public static final double ka = 0;
-    public static final double kg = 4;
+    public static final double kg = 1.25;
         
     // public static final double kp1 = 1;
     // public static final double ki1 = 0;
@@ -52,8 +52,8 @@ public final class Constants {
     // public static final double kg1 = 0;
 
     public static final double kvelocity = 2;
-    public static final double kacc = 30;
-    public static final double kJerk = 100;
+    public static final double kacc = 20;
+    public static final double kJerk = 200;
   }
 
   // Bowl

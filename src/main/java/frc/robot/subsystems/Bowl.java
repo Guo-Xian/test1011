@@ -103,6 +103,12 @@ public class Bowl extends SubsystemBase {
           // .withForwardSoftLimitThreshold(Rotations.of(Constants.BowlConstants.kDegrees_M ax))
           .withReverseSoftLimitEnable(false)
           // .withReverseSoftLimitThreshold(Rotations.of(Constants.BowlConstants.kDegrees_Min))
+  // )
+  // .withAudio(
+  //   new AudioConfigs()
+  //         .withAllowMusicDurDisable(true)
+  //         .withBeepOnBoot(false)
+  //         .withBeepOnConfig(false)
   );
   
   public Bowl() {

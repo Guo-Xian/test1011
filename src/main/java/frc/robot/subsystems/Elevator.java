@@ -82,7 +82,7 @@ public class Elevator extends SubsystemBase {
     /* controls used by the leader motors */
     private final MotionMagicVoltage setpointRequest = new MotionMagicVoltage(0);
     private final DutyCycleOut manualRequest = new DutyCycleOut(0);
-    private final DutyCycleOut calibrationRequest = new DutyCycleOut(-0.12)
+    private final DutyCycleOut calibrationRequest = new DutyCycleOut(-0.1)
         .withIgnoreHardwareLimits(true)
         .withIgnoreSoftwareLimits(true);
 
@@ -175,6 +175,12 @@ public class Elevator extends SubsystemBase {
                 .withMotionMagicCruiseVelocity(RotationsPerSecond.of(Constants.ElevatorConstants.kvelocity))
                 .withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(Constants.ElevatorConstants.kacc))
                 .withMotionMagicJerk(RotationsPerSecondPerSecond.per(Second).of(Constants.ElevatorConstants.kJerk))
+        // )
+        // .withAudio(
+        //     leaderInitialConfigs.Audio.clone()
+        //         .withAllowMusicDurDisable(true)
+        //         .withBeepOnBoot(false)
+        //         .withBeepOnConfig(false)
         );
 
     // /** Configs for {@link #motor_id_34}. */
@@ -222,6 +228,12 @@ public class Elevator extends SubsystemBase {
     //         leaderInitialConfigs.MotionMagic.clone()
     //             .withMotionMagicCruiseVelocity(RotationsPerSecond.of(Constants.ElevatorConstants.kvelocity))
     //             .withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(Constants.ElevatorConstants.kacc))
+        // )
+        // .withAudio(
+        //     leaderInitialConfigs.Audio.clone()
+        //         .withAllowMusicDurDisable(true)    
+        //         .withBeepOnBoot(false)
+        //         .withBeepOnConfig(false)
         );
 
     public Elevator() {
