@@ -83,7 +83,7 @@ public class Elevator extends SubsystemBase {
     /* controls used by the leader motors */
     private final MotionMagicVoltage setpointRequest = new MotionMagicVoltage(0);
     private final DutyCycleOut manualRequest = new DutyCycleOut(0);
-    private final DutyCycleOut calibrationRequest = new DutyCycleOut(-0.1)
+    private final DutyCycleOut calibrationRequest = new DutyCycleOut(-0.11)
         .withIgnoreHardwareLimits(true)
         .withIgnoreSoftwareLimits(true);
 
@@ -370,6 +370,8 @@ public class Elevator extends SubsystemBase {
         motor_id_34Mech2d.setLength(
             motor_id_34Position.getValueAsDouble() * kDrumRadius.in(Meters) * 2 * Math.PI
         );
+
+        SmartDashboard.putNumber("Elevator/PositionRot", getPosition33().in(Rotations));
     }
 
     private void startSimThread() {

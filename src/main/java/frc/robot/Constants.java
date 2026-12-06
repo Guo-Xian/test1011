@@ -31,9 +31,9 @@ public final class Constants {
     public static final int LeftMotor_ID = 43;
     public static final int RightMotor_ID = 44;
 
-    public static final double kTop = 5;
+    public static final double kTop = 4;
     public static final double kL = 3.5;
-    public static final double kR = 3; 
+    public static final double kR = 2.5; 
     public static final double kDow = 0.5; 
 
     public static final double kp = 8;
@@ -67,7 +67,7 @@ public final class Constants {
     // public static final double kDegrees_Max = 0.06;
     // public static final double kDegrees_Min = -0.08;
     
-    public static final double OutputSpeed_F = 0.08;
+    public static final double OutputSpeed_F = 0.09;
     public static final double OutputSpeed_R = 0.13;
 
     public static final double kp = 35;

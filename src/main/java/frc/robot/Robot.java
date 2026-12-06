@@ -15,6 +15,8 @@ public class Robot extends TimedRobot {
 
     private final RobotContainer m_robotContainer;
 
+    private final Elastic m_Elastic = new Elastic();
+
     /* log and replay timestamp and joystick data */
     private final HootAutoReplay m_timeAndJoystickReplay = new HootAutoReplay()
         .withTimestampReplay()
@@ -26,6 +28,7 @@ public class Robot extends TimedRobot {
 
     @Override
     public void robotPeriodic() {
+        m_Elastic.update();
         m_timeAndJoystickReplay.update();
         CommandScheduler.getInstance().run(); 
     }
@@ -41,6 +44,8 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousInit() {
+        Elastic.selectTab("Autonomous");
+
         m_autonomousCommand = m_robotContainer.getAutonomousCommand();
 
         if (m_autonomousCommand != null) {
@@ -56,6 +61,8 @@ public class Robot extends TimedRobot {
 
     @Override
     public void teleopInit() {
+        Elastic.selectTab("Teleop");
+
         if (m_autonomousCommand != null) {
             CommandScheduler.getInstance().cancel(m_autonomousCommand);
         }
