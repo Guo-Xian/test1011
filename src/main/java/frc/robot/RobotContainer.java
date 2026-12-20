@@ -19,9 +19,9 @@ import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 
 import edu.wpi.first.cameraserver.CameraServer;
+import edu.wpi.first.cscore.MjpegServer;
 import edu.wpi.first.cscore.UsbCamera;
-import edu.wpi.first.cscore.VideoMode;
-import edu.wpi.first.util.PixelFormat;
+
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.*;
 
@@ -51,10 +51,12 @@ public class RobotContainer {
     public RobotContainer() {
         configureBindings();
 
-        UsbCamera cam = CameraServer.startAutomaticCapture();  
-        cam.setVideoMode(PixelFormat.kMJPEG, 800, 600, 60);
-        // cam.setResolution(320, 240); 
-        // cam.setFPS(30);  
+        UsbCamera cam = CameraServer.startAutomaticCapture("SWYFT", 0);
+        cam.setResolution(320, 240);
+        cam.setFPS(30);
+
+        MjpegServer server = (MjpegServer) CameraServer.getServer();
+        server.setFPS(30);
     }
 
     private void configureBindings() {

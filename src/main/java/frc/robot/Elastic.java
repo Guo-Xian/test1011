@@ -11,8 +11,6 @@ import edu.wpi.first.networktables.StringPublisher;
 
 
 public class Elastic {
-    // HttpCamera limelightFeed = new HttpCamera("limelight", "http://limelight.local:5800");
-    
     private static final StringPublisher selectedTabPublisher =
         NetworkTableInstance.getDefault()
             .getStringTopic("/Elastic/SelectedTab")
@@ -28,7 +26,5 @@ public class Elastic {
         SmartDashboard.putNumber("Power/BatteryVoltage", RobotController.getBatteryVoltage());
         SmartDashboard.putBoolean("Power/BrownedOut", RobotController.isBrownedOut());
         SmartDashboard.putNumber("Match/Time", DriverStation.getMatchTime());
-
-        // CameraServer.startAutomaticCapture(limelightFeed);
     }
 }
