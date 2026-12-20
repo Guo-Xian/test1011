@@ -61,7 +61,7 @@ public class Robot extends TimedRobot {
 
     @Override
     public void teleopInit() {
-        Elastic.selectTab("Teleop");
+        Elastic.selectTab("Teleoperated");
 
         if (m_autonomousCommand != null) {
             CommandScheduler.getInstance().cancel(m_autonomousCommand);
