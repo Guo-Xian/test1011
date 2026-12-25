@@ -1,20 +1,27 @@
 package frc.robot;
 
-import edu.wpi.first.cameraserver.CameraServer;
-import edu.wpi.first.cscore.HttpCamera;
-import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.RobotController;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.networktables.NetworkTableInstance;
-import edu.wpi.first.networktables.PubSubOption;
-import edu.wpi.first.networktables.StringPublisher;
+import org.wpilib.vision.stream.CameraServer;
+import org.wpilib.vision.camera.HttpCamera;
+import org.wpilib.driverstation.MatchState;
+import org.wpilib.driverstation.RobotState;
+import org.wpilib.driverstation.Alliance;
+import org.wpilib.driverstation.MatchType;
+import org.wpilib.driverstation.DriverStationErrors;
+import org.wpilib.driverstation.DriverStation;
+import org.wpilib.system.RobotController;
+import org.wpilib.telemetry.Telemetry;
+import org.wpilib.tunable.Tunable;
+import org.wpilib.tunable.Selectable;
+import org.wpilib.networktables.NetworkTableInstance;
+import org.wpilib.networktables.PubSubOption;
+import org.wpilib.networktables.StringPublisher;
 
 
 public class Elastic {
     private static final StringPublisher selectedTabPublisher =
         NetworkTableInstance.getDefault()
             .getStringTopic("/Elastic/SelectedTab")
-            .publish(PubSubOption.keepDuplicates(true));
+            .publish(PubSubOption.KEEP_DUPLICATES);
 
     Elastic() {}
 
@@ -23,8 +30,8 @@ public class Elastic {
     }
 
     public void update() {
-        SmartDashboard.putNumber("Power/BatteryVoltage", RobotController.getBatteryVoltage());
-        SmartDashboard.putBoolean("Power/BrownedOut", RobotController.isBrownedOut());
-        SmartDashboard.putNumber("Match/Time", DriverStation.getMatchTime());
+        Telemetry.log("Power/BatteryVoltage", RobotController.getBatteryVoltage());
+        Telemetry.log("Power/BrownedOut", RobotController.isBrownedOut());
+        Telemetry.log("Match/Time", MatchState.getMatchTime());
     }
 }
