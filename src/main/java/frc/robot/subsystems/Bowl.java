@@ -3,12 +3,12 @@
 // the WPILib BSD license file in the root directory of this project.
 package frc.robot.subsystems;
 
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.Commands;
+import org.wpilib.command2.SubsystemBase;
+import org.wpilib.command2.button.Trigger;
 
-import static edu.wpi.first.units.Units.*;
+import static org.wpilib.units.Units.*;
 
 import java.lang.reflect.Constructor;
 
@@ -22,14 +22,15 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
-import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.units.measure.Current;
+import org.wpilib.units.measure.AngularVelocity;
+import org.wpilib.units.measure.Current;
 
 import frc.robot.*;
+import frc.robot.generated.TunerConstants;
 
 
 public class Bowl extends SubsystemBase {
-  private final TalonFX m_fx = new TalonFX(Constants.BowlConstants.kBowlMotor_ID);
+  private final TalonFX m_fx = new TalonFX(Constants.BowlConstants.kBowlMotor_ID, TunerConstants.kCANBus);
   private final PositionDutyCycle m_mmReq = new PositionDutyCycle(0);
 
   /* status signals used to detect the calibration hard stop */

@@ -4,23 +4,23 @@
 
 package frc.robot;
 
-import static edu.wpi.first.units.Units.*;
+import static org.wpilib.units.Units.*;
 
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.signals.RGBWColor;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.wpilibj.Joystick;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
-import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
-import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.driverstation.Joystick;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.Commands;
+import org.wpilib.command2.button.CommandDualSenseController;
+import org.wpilib.command2.button.RobotModeTriggers;
+import org.wpilib.command2.sysid.SysIdRoutine.Direction;
 
-import edu.wpi.first.cameraserver.CameraServer;
-import edu.wpi.first.cscore.MjpegServer;
-import edu.wpi.first.cscore.UsbCamera;
+import org.wpilib.vision.stream.CameraServer;
+import org.wpilib.vision.camera.MjpegServer;
+import org.wpilib.vision.camera.UsbCamera;
 
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.*;
@@ -38,12 +38,12 @@ public class RobotContainer {
 
     private final Telemetry logger = new Telemetry(MaxSpeed);
 
-    private final CommandPS5Controller joystick = new CommandPS5Controller(Constants.OperatorConstants.kDriverControllerPort);
+    private final CommandDualSenseController joystick = new CommandDualSenseController(Constants.OperatorConstants.kDriverControllerPort);
 
     public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
 
     public final Bowl m_Bowl = new Bowl();
-    public final Elevator m_Elevator = new Elevator();
+    //public final Elevator m_Elevator = new Elevator();
     public final LEDone m_Ledone = new LEDone();
     public final LEDtwo m_Ledtwo = new LEDtwo();
 
@@ -94,17 +94,17 @@ public class RobotContainer {
         joystick.create().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
 
         // Elevator + Bowl go down/toward hard stop and reset zero together
-        joystick.options().onTrue(
-            Commands.parallel(
-                m_Elevator.calibrateZero(),
-                m_Bowl.calibrateZero()
-            )
-        );
+        // joystick.options().onTrue(
+        //     Commands.parallel(
+        //         m_Elevator.calibrateZero(),
+        //         m_Bowl.calibrateZero()
+        //     )
+        // );
 
-        joystick.povUp().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Top));
-        joystick.povLeft().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.L));
-        joystick.povRight().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.R));
-        joystick.povDown().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Ground));
+        // joystick.dpadUp().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Top));
+        // joystick.dpadLeft().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.L));
+        // joystick.dpadRight().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.R));
+        // joystick.dpadDown().onTrue(m_Elevator.goToSetpoint(Elevator.Setpoint.Ground));
 
         joystick.circle().onTrue(m_Bowl.PourTheBall(Constants.BowlConstants.kDegrees_Pour));
         joystick.cross().onTrue(m_Bowl.PourTheBall(Constants.BowlConstants.kDegrees_hold));
@@ -120,7 +120,7 @@ public class RobotContainer {
 
 
         drivetrain.registerTelemetry(logger::telemeterize);
-        m_Elevator.setDefaultCommand(m_Elevator.holdPosition());
+        //m_Elevator.setDefaultCommand(m_Elevator.holdPosition());
     }
 
     public Command getAutonomousCommand() {
@@ -129,7 +129,7 @@ public class RobotContainer {
         return Commands.sequence(
             // Reset our field centric heading to match the robot
             // facing away from our alliance station wall (0 deg).
-            drivetrain.runOnce(() -> drivetrain.seedFieldCentric(Rotation2d.kZero)),
+            drivetrain.runOnce(() -> drivetrain.seedFieldCentric(Rotation2d.ZERO)),
             // Then slowly drive forward (away from us) for 5 seconds.
             drivetrain.applyRequest(() ->
                 drive.withVelocityX(0.5)

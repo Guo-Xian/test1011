@@ -6,9 +6,9 @@ package frc.robot;
 
 import com.ctre.phoenix6.HootAutoReplay;
 
-import edu.wpi.first.wpilibj.TimedRobot;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import org.wpilib.framework.TimedRobot;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.CommandScheduler;
 
 public class Robot extends TimedRobot {
     private Command m_autonomousCommand;
@@ -34,16 +34,16 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void disabledInit() {}
+    public void disabledStart() {}
 
     @Override
     public void disabledPeriodic() {}
 
     @Override
-    public void disabledExit() {}
+    public void disabledEnd() {}
 
     @Override
-    public void autonomousInit() {
+    public void autonomousStart() {
         Elastic.selectTab("Autonomous");
 
         m_autonomousCommand = m_robotContainer.getAutonomousCommand();
@@ -57,10 +57,10 @@ public class Robot extends TimedRobot {
     public void autonomousPeriodic() {}
 
     @Override
-    public void autonomousExit() {}
+    public void autonomousEnd() {}
 
     @Override
-    public void teleopInit() {
+    public void teleopStart() {
         Elastic.selectTab("Teleoperated");
 
         if (m_autonomousCommand != null) {
@@ -72,18 +72,18 @@ public class Robot extends TimedRobot {
     public void teleopPeriodic() {}
 
     @Override
-    public void teleopExit() {}
+    public void teleopEnd() {}
 
     @Override
-    public void testInit() {
+    public void utilityStart() {
         CommandScheduler.getInstance().cancelAll();
     }
 
     @Override
-    public void testPeriodic() {}
+    public void utilityPeriodic() {}
 
     @Override
-    public void testExit() {}
+    public void utilityEnd() {}
 
     @Override
     public void simulationPeriodic() {}
