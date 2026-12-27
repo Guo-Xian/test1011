@@ -101,15 +101,9 @@ public final class Constants {
     public static final int[] LED_Number = {8, 7};
   }
 
-  // Vision
-  // public static class VisionID {
-  //   public static final String kCCD_ID= "limelight";
-  // }
-  // public static class VisionConstants {
-  //   public static final float kP = 1;
-  //   public static final float kI = 0;
-  //   public static final float kD = 0;
-  //   public static final float kMaxAngSpeed = 5;
-  //   public static final float ktx = 2; 
-  // }
+  public static final class VisionConstants {
+    public static final String LIMELIGHT_NAME = "limelight";
+    public static final double AIM_KP = 0.02;         
+    public static final double AIM_TOLERANCE_DEGREES = 1.0;
+  }
 }

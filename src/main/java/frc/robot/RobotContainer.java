@@ -46,17 +46,17 @@ public class RobotContainer {
     //public final Elevator m_Elevator = new Elevator();
     public final LEDone m_Ledone = new LEDone();
     public final LEDtwo m_Ledtwo = new LEDtwo();
+    public final Vision m_Vision = new Vision();
 
-    
     public RobotContainer() {
         configureBindings();
 
-        UsbCamera cam = CameraServer.startAutomaticCapture("SWYFT", 0);
-        cam.setResolution(320, 240);
-        cam.setFPS(30);
+        // UsbCamera cam = CameraServer.startAutomaticCapture("SWYFT", 0);
+        // cam.setResolution(320, 240);
+        // cam.setFPS(30);
 
-        MjpegServer server = (MjpegServer) CameraServer.getServer();
-        server.setFPS(30);
+        // MjpegServer server = (MjpegServer) CameraServer.getServer();
+        // server.setFPS(30);
     }
 
     private void configureBindings() {
